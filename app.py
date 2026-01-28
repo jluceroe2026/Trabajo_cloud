@@ -4,7 +4,7 @@ import pandas as pd
 import joblib
 import os
 
-app = FastAPI(title="Titanic Survival Predictor")
+app = FastAPI(title="Predictor de supervivencia en el Titanic")
 
 MODEL_PATH = os.environ.get("MODEL_PATH", "model.pkl")
 
@@ -17,13 +17,13 @@ except Exception as e:
 
 # Esquema de entrada (Pydantic)
 class Passenger(BaseModel):
-    Pclass: int = Field(..., ge=1, le=3)
-    Sex: str = Field(..., description="male/female")
-    Age: float = Field(..., ge=0)
-    SibSp: int = Field(..., ge=0)
-    Parch: int = Field(..., ge=0)
-    Fare: float = Field(..., ge=0)
-    Embarked: str = Field(..., description="S/C/Q")
+    Pclass: int = Field(..., example=3)
+    Sex: str = Field(..., example="male")
+    Age: float = Field(..., example=22.0)
+    SibSp: int = Field(..., example=1)
+    Parch: int = Field(..., example=0)
+    Fare: float = Field(..., example=7.25)
+    Embarked: str = Field(..., example="S")
 
 @app.get("/health")
 def health():
